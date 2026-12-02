@@ -1,0 +1,20 @@
+--- a/opendkim/opendkim-crypto.c
++++ b/opendkim/opendkim-crypto.c
+@@ -222,7 +222,7 @@
+ 	{
+ 		assert(pthread_setspecific(id_key, ptr) == 0);
+ 
+-		ERR_remove_state(0);
++		/* ERR_remove_state() was removed in OpenSSL 1.1. */
+ 
+ 		free(ptr);
+ 
+@@ -396,7 +396,7 @@
+ 		CONF_modules_free();
+ 		EVP_cleanup();
+ 		ERR_free_strings();
+-		ERR_remove_state(0);
++		/* ERR_remove_state() was removed in OpenSSL 1.1. */
+ 
+ 		if (nmutexes > 0)
+ 		{
