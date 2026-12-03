@@ -17,6 +17,7 @@ Source10:	opendkim.tmpfiles
 Source11:	opendkim.sysusers
 Patch0:		opendkim-2.8.3-openssl-1.1.patch
 Patch1:		opendkim-2.10.3-openssl4.patch
+Patch2:		opendkim-2.10.3-c23.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base

@@ -1,0 +1,16 @@
+--- a/opendkim/util.c
++++ b/opendkim/util.c
+@@ -1668,12 +1668,7 @@
+ */
+ 
+ void
+-dkimf_base64_encode_file(infd, out, lm, rm, initial)
+-	int infd;
+-	FILE *out;
+-	int lm;
+-	int rm;
+-	int initial;
++dkimf_base64_encode_file(int infd, FILE *out, int lm, int rm, int initial)
+ {
+ 	int len;
+ 	int bits;
