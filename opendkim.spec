@@ -61,6 +61,12 @@ autoreconf -fiv
 	--enable-stats
 
 %build
+# slibtoolize does not write the ./libtool script AC_PROG_LIBTOOL and
+# dist_noinst_SCRIPTS expect. The configure rpath check only chmods it.
+if [ ! -x libtool ]; then
+	printf '#!/bin/sh\nexec slibtool "$@"\n' > libtool
+	chmod 0755 libtool
+fi
 %make_build
 
 %install
